@@ -61,6 +61,13 @@
             <button id="bold-btn" class="btn-icon" title="加粗">B</button>
             <button id="italic-btn" class="btn-icon" title="斜體">I</button>
             <button id="underline-btn" class="btn-icon" title="底線">U</button>
+            <select id="font-family-select" class="font-select">
+              <option value="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">預設系統字</option>
+              <option value="'Mochiy Pop One', sans-serif">可愛圓體 (Mochiy)</option>
+              <option value="'ZCOOL KuaiLe', cursive">可愛快手 (ZCOOL)</option>
+              <option value="'Noto Sans TC', sans-serif">思源黑體 (Noto)</option>
+              <option value="'Ma Shan Zheng', cursive">手寫風 (Ma Shan)</option>
+            </select>
           </div>
 
           <div class="dual-picker-container triple">
@@ -81,7 +88,11 @@
           </div>
           <button id="eye-dropper-btn" class="btn btn-tool-small">🔍 吸點顏色</button>
 
-          <button id="add-text-btn" class="btn btn-secondary">3. 應用文字</button>
+          <div class="action-buttons-grid">
+            <button id="add-text-btn" class="btn btn-secondary">3. 應用文字</button>
+            <button id="undo-btn" class="btn btn-tool-small" style="margin: 0; height: 100%; font-size: 0.9rem;">↩
+              復原</button>
+          </div>
         </div>
 
         <div class="footer-actions">

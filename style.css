@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@400;700&display=swap');
+
 :root {
   --bg-color: #0f172a;
   --container-bg: #1e293b;
@@ -252,6 +254,24 @@ textarea:focus {
 
 .btn-tool-small:hover {
   background-color: rgba(56, 189, 248, 0.2);
+}
+
+.font-select {
+  flex: 2;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: #fff;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.action-buttons-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: stretch;
 }
 
 /* 按鈕樣式 */
