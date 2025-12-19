@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fabric.js Image Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>圖片/文字編輯器</h2>
+      <button id="full-page-btn" class="btn btn-tool"
+        style="font-size: 0.8rem; padding: 4px 12px; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent-primary); color: var(--accent-primary);">🌐
+        開啟獨立大視窗 (不消失)</button>
+    </div>
+
+    <div class="main-layout">
+      <!-- 左側畫布區域 -->
+      <div class="canvas-section">
+        <div class="canvas-toolbar">
+          <button id="pan-tool-btn" class="btn-tool" title="平移模式 (抓手)">✋</button>
+          <div class="divider"></div>
+          <button id="zoom-in-btn" class="btn-tool" title="放大">+</button>
+          <button id="zoom-out-btn" class="btn-tool" title="縮小">-</button>
+          <button id="zoom-reset-btn" class="btn-tool" title="重置">1:1</button>
+          <span id="zoom-level">100%</span>
+        </div>
+        <div id="drop-zone" class="drop-zone">
+          <canvas id="canvas"></canvas>
+          <div class="upload-placeholder" id="upload-placeholder">
+            <div class="icon">📤</div>
+            <p>點擊或拖放圖片至此處上傳</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側控制區域 -->
+      <div class="controls-section">
+        <div class="control-group">
+          <label>圖片操作</label>
+          <button id="upload-btn" class="btn btn-primary">1. 上傳圖片</button>
+          <input type="file" id="file-input" accept="image/*" style="display: none;">
+        </div>
+
+        <div class="control-group">
+          <label>替換文字</label>
+          <textarea id="text-input" placeholder="輸入要替換的文字..."></textarea>
+        </div>
+
+        <div class="control-group">
+          <label>編輯區域</label>
+          <button id="clear-text-btn" class="btn btn-danger">2. 清除選區內容</button>
+        </div>
+
+        <div class="control-group">
+          <label>顏色與樣式</label>
+          <div class="style-buttons">
+            <button id="bold-btn" class="btn-icon" title="加粗">B</button>
+            <button id="italic-btn" class="btn-icon" title="斜體">I</button>
+            <button id="underline-btn" class="btn-icon" title="底線">U</button>
+          </div>
+
+          <div class="dual-picker-container triple">
+            <div class="picker-item" id="text-picker-trigger">
+              <div class="color-preview" id="text-color-preview" style="background-color: #7a7a7a;"></div>
+              <span>文字</span>
+            </div>
+            <div class="picker-item" id="stroke-picker-trigger">
+              <div class="color-preview" id="stroke-color-preview" style="background-color: #ffffff;"></div>
+              <span>邊框</span>
+            </div>
+            <div class="picker-item" id="bg-picker-trigger">
+              <div class="color-preview" id="bg-color-preview" style="background-color: #ffffff;"></div>
+              <span>背景</span>
+            </div>
+
+            <input type="color" id="color-picker-hidden" style="display: none;">
+          </div>
+          <button id="eye-dropper-btn" class="btn btn-tool-small">🔍 吸點顏色</button>
+
+          <button id="add-text-btn" class="btn btn-secondary">3. 應用文字</button>
+        </div>
+
+        <div class="footer-actions">
+          <button id="download-btn" class="btn btn-success">4. 下載圖片 (PNG)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="libs/fabric.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>

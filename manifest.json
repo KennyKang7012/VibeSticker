@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Fabric.js Image/Text Editor",
+  "version": "1.0",
+  "description": "A simple image and text editor using Fabric.js",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
