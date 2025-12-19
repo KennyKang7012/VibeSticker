@@ -27,3 +27,10 @@
 - **關鍵點**：
   - **獨立標籤頁模式**：使用 `chrome.tabs.create` 將 Popup 轉為 Tab。
   - **防錯編碼**：對所有 DOM 元素建立引用檢查，避免因 UI 更新延遲導致的 Null 錯誤。
+
+## 6. 品質修正與現代瀏覽器相容性 (Quality & Modern Browser Fixes)
+- **需求**：圖標在 Chrome 管理頁面報錯，且控制台出現效能警告與文字底線錯誤。
+- **關鍵點**：
+  - **圖標標準化**：發現產出的圖片實質為 JPEG，使用 `sips` 強制轉回 PNG 並縮小至 16/48/128px 以符合 Manifest 規範。
+  - **Canvas 深度優化**：在 `getContext('2d')` 加入 `willReadFrequently: true`，大幅提升頻繁像素讀取（吸色）的效能。
+  - **庫程式碼修補 (Library Patching)**：修正 Fabric.js 原始碼中的拼寫錯誤 (`alphabetical` -> `alphabetic`)，消除 Chrome 的 Enum 驗證報錯。

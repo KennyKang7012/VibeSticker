@@ -35,6 +35,12 @@
 - `icons/`: 擴充功能圖標。
 - `manifest.json`: Chrome 擴充功能定義。
 - `docs/`: 技術文件、開發紀錄與 Prompt 集錦。
+- `libs/`: 內部依賴庫 (如 Fabric.js 的相容性修正版)。
+
+## ❓ 故障排除 (Troubleshooting)
+
+- **圖標未顯示或報錯**：請在 `chrome://extensions/` 頁面點擊「重新載入 (Reload)」按鈕即可修復。
+- **效能問題**：本工具已針對畫布採樣開啟 `willReadFrequently` 優化。若在大圖操作時仍有延遲，建議使用獨立大視窗模式作業。
 
 ---
 Created with ❤️ by Antigravity AI
