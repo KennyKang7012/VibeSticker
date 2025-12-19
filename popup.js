@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function sampleInitialColors(img) {
         try {
             const temp = document.createElement('canvas'); temp.width = img.width; temp.height = img.height;
-            const ctx = temp.getContext('2d'); ctx.drawImage(img._element, 0, 0);
+            const ctx = temp.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img._element, 0, 0);
             const p = ctx.getImageData(10, 10, 1, 1).data;
             updateBgColor(rgbToHex(p[0], p[1], p[2]));
             updateStrokeColor('#ffffff'); updateTextColor('#333333');
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const bg = canvas.getObjects().find(o => o.name === 'background-image'); if (!bg) return;
         try {
             const temp = document.createElement('canvas'); temp.width = bg.width; temp.height = bg.height;
-            const ctx = temp.getContext('2d'); ctx.drawImage(bg._element, 0, 0); const rx = rect.left, ry = rect.top, rw = rect.width, rh = rect.height;
+            const ctx = temp.getContext('2d', { willReadFrequently: true }); ctx.drawImage(bg._element, 0, 0); const rx = rect.left, ry = rect.top, rw = rect.width, rh = rect.height;
             const cD = ctx.getImageData(rx + rw / 2, ry + rh / 2, 1, 1).data; updateTextColor(rgbToHex(cD[0], cD[1], cD[2]));
             const sD = ctx.getImageData(rx + rw / 4, ry + rh / 4, 1, 1).data; updateStrokeColor(rgbToHex(sD[0], sD[1], sD[2]));
             const bD = ctx.getImageData(Math.max(0, rx - 5), Math.max(0, ry - 5), 1, 1).data; updateBgColor(rgbToHex(bD[0], bD[1], bD[2]));
