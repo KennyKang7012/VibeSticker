@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Fabric.js Image/Text Editor",
+  "name": "VibeSticker - 氛圍貼圖編譯器",
   "version": "1.0",
-  "description": "A simple image and text editor using Fabric.js",
+  "description": "專業級圖片文字修補與氛圍貼圖製作工具",
   "action": {
     "default_popup": "popup.html",
     "default_icon": {

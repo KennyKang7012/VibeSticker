@@ -1,4 +1,4 @@
-# Fabric.js 圖片/文字編輯器 (Chrome Extension)
+# VibeSticker - 氛圍貼圖編譯器 (Chrome Extension)
 
 這是一款專為快速修改圖片內文字而設計的 Chrome 擴充功能，特別適合於貼圖製作、梗圖修改或簡單的圖片文字替換。
 
